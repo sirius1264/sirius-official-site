@@ -1,11 +1,21 @@
 [
   {
+    "title": "With You",
+    "releaseDate": "2026-12-02",
+    "linkUrl": "https://linkco.re/4U3QnTGX?lang=ja",
+    "jacket": "images/jackets/4U3QnTGX.png"
+  },
+  {
     "title": "Only Me (feat. Honey Loop)",
     "releaseDate": "2026-11-25",
     "linkUrl": "https://linkco.re/Gz4vXMcy?lang=ja",
     "jacket": "images/jackets/Gz4vXMcy.png",
     "serviceLinks": {
-      "youtubeMusic": "https://www.tunecore.co.jp/to/youtube_music_key/2050076"
+      "appleMusic": "https://www.tunecore.co.jp/to/apple_music/2050076",
+      "spotify": "https://www.tunecore.co.jp/to/spotify/2050076",
+      "youtubeMusic": "https://www.tunecore.co.jp/to/youtube_music_key/2050076",
+      "lineMusic": "https://www.tunecore.co.jp/to/line/2050076",
+      "amazonMusic": "https://www.tunecore.co.jp/to/amazon_music_unlimited/2050076"
     }
   },
   {
