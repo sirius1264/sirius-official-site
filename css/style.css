@@ -804,3 +804,69 @@ button { font: inherit; cursor: pointer; }
 }
 
 .track-page-btn-more:hover { background: var(--bg-alt); transform: none; box-shadow: none; color: var(--ink); }
+
+/* ------------------------------- Meta計測の告知 (対象の曲ページ) ------------------------------- */
+
+.track-page-notice {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.track-page-notice a { color: var(--accent); text-decoration: underline; white-space: nowrap; }
+
+.footer-links a { color: var(--ink-secondary); font-size: 0.8rem; text-decoration: underline; }
+.footer-links a:hover { color: var(--ink); }
+
+/* ------------------------------- privacy page ------------------------------- */
+
+.privacy-page { padding: 56px 0 120px; background: var(--bg); }
+
+.privacy-page .section-inner { max-width: 760px; }
+
+.privacy-lead { color: var(--ink-secondary); margin-bottom: 8px; }
+
+.privacy-block { padding: 40px 0; border-top: 1px solid var(--line); }
+.privacy-lead + .privacy-block { margin-top: 32px; }
+
+.privacy-block h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+
+.privacy-scope { color: var(--ink-secondary); font-size: 0.9rem; margin-bottom: 20px; }
+
+.privacy-state {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.privacy-state[hidden] { display: none; }
+
+.privacy-block p { margin-bottom: 14px; }
+
+.privacy-block dl { margin: 20px 0 0; }
+.privacy-block dt { font-size: 0.85rem; font-weight: 700; margin-top: 18px; }
+.privacy-block dd { color: var(--ink-secondary); margin-top: 4px; }
+.privacy-block dd ul { list-style: disc; padding-left: 1.3em; }
+
+.privacy-block a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
+
+.privacy-optout {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+}
+
+.privacy-optout p { margin-bottom: 12px; }
+.privacy-optout .btn { border: none; }
+.privacy-optout .btn[hidden] { display: none; }
+.privacy-optout-note { margin-top: 16px; font-size: 0.88rem; color: var(--ink-secondary); }
+#metaOptStatus { font-weight: 600; }
+
+/* 公開前に埋める未確認の欄。埋めたらこのクラスごと外す */
+.todo { background: #fff3c4; color: #5c4400; padding: 0 4px; border-radius: 4px; }

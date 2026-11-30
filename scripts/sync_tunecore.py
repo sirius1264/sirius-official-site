@@ -43,6 +43,23 @@ TEASER_COUNT = 4
 
 JST = timezone(timedelta(hours=9))
 
+# Meta広告の計測(js/meta-click.js)の対象にする曲。
+# {linkco.re のハッシュ: TuneCoreのリリースID(配信先ボタンのURL /to/{service}/{ID} の末尾)}
+# ここに載っている曲のページだけに、計測用の目印・告知文・スクリプトを出力する。
+# 送信そのもののON/OFFは js/meta-click.js の CONFIG.enabled で切り替える。
+META_CLICK_TRACKS = {
+    "f4updgCf": "1757365",  # No Name Night
+    "pzGZHFmn": "1997906",  # Your Mind
+}
+
+META_NOTICE_HTML = (
+    '    <p class="track-page-notice" id="metaNotice" hidden>'
+    "Meta広告からこのページを開いた場合、配信先ボタンの利用状況をMetaに送信し、"
+    "広告効果の測定や配信の改善に利用します。"
+    '<a href="../privacy.html#meta">送信する情報・停止方法</a></p>\n'
+)
+META_SCRIPT_HTML = '<script src="../js/meta-click.js"></script>\n'
+
 NAME_PAT = re.compile(r'"nameJa":"((?:[^"\\]|\\.)*)"')
 LINK_PAT = re.compile(r'"linkcore":\{[^}]*?"url":"(https://linkco\.re/[A-Za-z0-9]+)"')
 DATE_PAT = re.compile(r'"releaseDate":"(\d{4}-\d{2}-\d{2})"')
@@ -570,12 +587,12 @@ TRACK_PAGE_TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-  <div class="track-page-buttons">
+  <div class="track-page-buttons"{meta_attrs}>
 {buttons_html}
     <a class="track-page-btn track-page-btn-more" href="{link_url}" target="_blank" rel="noopener">
       その他の配信サービスはこちら
     </a>
-  </div>
+{meta_notice}  </div>
 </main>
 
 <footer class="site-footer">
@@ -586,12 +603,13 @@ TRACK_PAGE_TEMPLATE = """<!DOCTYPE html>
       <a href="https://www.tiktok.com/@mci591" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.youtube.com/channel/UCcTDaZE5mEKhoSLrzESetUw" target="_blank" rel="noopener">YouTube</a>
     </div>
+    <p class="footer-links"><a href="../privacy.html">プライバシー・外部送信について</a></p>
     <p class="footer-copy">&copy; <span id="year"></span> Sirius. All rights reserved.</p>
   </div>
 </footer>
 
 <script src="../js/main.js"></script>
-</body>
+{meta_script}</body>
 </html>
 """
 
@@ -612,8 +630,28 @@ def render_service_buttons(track: dict) -> str:
     return "\n".join(buttons)
 
 
+def meta_click_release(track: dict) -> str | None:
+    """この曲がMeta広告の計測対象なら、そのリリースIDを返す。対象外なら None。
+    登録したリリースIDが実際の配信先ボタンのURLと食い違う場合は、誤った計測を避けるため
+    警告を出して対象から外す(ページ自体は通常どおり生成する)。"""
+    h = track_hash(track)
+    release_id = META_CLICK_TRACKS.get(h)
+    if not release_id:
+        return None
+    links = (track.get("serviceLinks") or {}).values()
+    if not links or any(url.rsplit("/", 1)[-1] != release_id for url in links):
+        print(
+            f"[warn] META_CLICK_TRACKS release id {release_id} for {h} does not match "
+            "its service links; Meta click tracking is left off for this page",
+            file=sys.stderr,
+        )
+        return None
+    return release_id
+
+
 def render_track_page(track: dict) -> str:
     d = date.fromisoformat(track["releaseDate"])
+    release_id = meta_click_release(track)
 
     return TRACK_PAGE_TEMPLATE.format(
         title=escape_html(track["title"]),
@@ -621,6 +659,13 @@ def render_track_page(track: dict) -> str:
         date_label=d.strftime("%Y.%m.%d"),
         buttons_html=render_service_buttons(track),
         link_url=track["linkUrl"],
+        meta_attrs=(
+            f' data-meta-song="{track_hash(track)}" data-meta-release="{release_id}"'
+            if release_id
+            else ""
+        ),
+        meta_notice=META_NOTICE_HTML if release_id else "",
+        meta_script=META_SCRIPT_HTML if release_id else "",
     )
 
 

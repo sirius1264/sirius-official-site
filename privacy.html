@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシー・外部送信について | Sirius Official Site</title>
+<meta name="description" content="Sirius オフィシャルサイトが外部サービスへ送信する情報、送信先、利用目的、停止方法について。">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WNW84195G6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WNW84195G6');
+</script>
+
+<!-- Metricool tag -->
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"ca4f909e3d5fb7432f37bd0004c44730"})});</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html#top" class="logo">Sirius</a>
+    <nav class="nav" id="nav">
+      <a href="index.html#music">Music</a>
+      <a href="index.html#goods">Goods</a>
+      <a href="index.html#profile">Profile</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="music-page-hero">
+    <div class="section-inner">
+      <p class="section-eyebrow">Privacy</p>
+      <h1 class="section-title">プライバシー・外部送信について</h1>
+    </div>
+  </section>
+
+  <section class="privacy-page">
+    <div class="section-inner">
+      <a href="index.html#top" class="back-link">&larr; ホームに戻る</a>
+      <p class="privacy-lead">当サイトでは、アクセス状況の把握と広告効果の測定のために、以下の外部サービスへ情報を送信します。サービスごとに、送信する情報・送信先・利用目的・停止方法を記載します。</p>
+
+      <!-- ===================== Meta Pixel ===================== -->
+      <div class="privacy-block" id="meta">
+        <h2>Meta Pixel（広告効果の測定）</h2>
+        <p class="privacy-scope">対象ページ：「No Name Night」「Your Mind」の楽曲ページ</p>
+        <p class="privacy-state" data-meta-when="off">現在の状態：送信は開始していません（以下は開始後の内容です）</p>
+        <p class="privacy-state" data-meta-when="on" hidden>現在の状態：下記の条件で送信しています</p>
+
+        <p>対象の楽曲ページをMeta広告（Facebook・Instagramの広告）から開き、Apple Musicなどの配信先ボタンを押したときに、その情報をMetaに送信します。当サイトでは、広告から配信先への移動を測り、広告配信を改善するために利用します。</p>
+        <p>この計測では、配信サービス内での再生、ライブラリ追加、ダウンロードの有無は取得しません。氏名、メールアドレス、電話番号も送信しません。</p>
+
+        <dl>
+          <dt>送信する条件</dt>
+          <dd>
+            <ul>
+              <li>Meta広告のリンクから対象ページを開いていること</li>
+              <li>ブラウザのタイムゾーンが日本であること</li>
+              <li>下記の方法で送信を停止していないこと</li>
+            </ul>
+            この条件を満たしてページを開いた時点でMetaのプログラム（Meta Pixel）を読み込み、配信先ボタンを押した時点で1件の情報を送信します。条件を満たさない場合は、プログラムの読み込みも送信も行いません。
+          </dd>
+
+          <dt>送信される情報</dt>
+          <dd>
+            <ul>
+              <li>楽曲の識別子</li>
+              <li>押した配信先の種類（Apple Music、Spotify、YouTube Music、LINE MUSIC、Amazon Music のいずれか）</li>
+              <li>Meta Pixelが標準で送信する情報：ページのURL（広告のパラメータを含む）、参照元、送信時刻、Cookieによる識別子（_fbp、_fbc）、ブラウザ・端末の情報</li>
+              <li>IPアドレス（通信に伴い、Metaが取得します）</li>
+            </ul>
+          </dd>
+
+          <dt>送信先</dt>
+          <dd>Meta Platforms, Inc.（米国）</dd>
+
+          <dt>Metaでの利用目的</dt>
+          <dd>Metaは、広告効果の測定、広告の配信・最適化などに利用する場合があります。詳しくは <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Metaプライバシーポリシー</a> および <a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener">MetaのCookieポリシー</a> をご覧ください。</dd>
+        </dl>
+
+        <div class="privacy-optout" id="meta-optout">
+          <p><strong>送信を停止する方法</strong></p>
+          <p>下のボタンを押すと、このブラウザから当サイトを通じたMetaへの送信を停止します。設定はこのブラウザに保存され、同じボタンでいつでも元に戻せます。</p>
+          <p id="metaOptStatus" role="status">現在の設定を表示するには、JavaScriptを有効にしてください。JavaScriptが無効の場合、Metaへの送信は行われません。</p>
+          <button type="button" class="btn btn-primary" id="metaOptToggle" hidden>このブラウザでMetaへの送信を停止する</button>
+          <p class="privacy-optout-note">停止しても、配信先のリンクはこれまでどおり利用できます。停止する前に送信済みの情報が削除されるわけではありません。ブラウザの保存データを消去した場合や、別のブラウザ・端末では、あらためて設定が必要です。Meta側の広告設定（Facebook・Instagramの設定画面）は、この停止ボタンとは別の機能です。</p>
+        </div>
+      </div>
+
+      <!-- ===================== Google Analytics ===================== -->
+      <div class="privacy-block" id="ga">
+        <h2>Google アナリティクス（アクセス解析）</h2>
+        <p class="privacy-scope">対象ページ：当サイトのすべてのページ</p>
+        <p>当サイトの閲覧状況を把握し、サイトを改善するために利用します。</p>
+        <dl>
+          <dt>送信される情報</dt>
+          <dd>閲覧したページのURLとタイトル、参照元、ページの閲覧・スクロール・外部リンクのクリック（リンク先URL）などの操作、Cookieによる識別子（_ga）、画面サイズ、言語、ブラウザ・OS・端末の情報。IPアドレスは通信に伴いGoogleが取得します。</dd>
+          <dt>送信先</dt>
+          <dd>Google LLC（米国）</dd>
+          <dt>Googleでの利用目的</dt>
+          <dd>詳しくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a> をご覧ください。</dd>
+          <dt>送信を停止する方法</dt>
+          <dd>Googleが提供する <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a> をブラウザに導入すると、送信を停止できます。</dd>
+        </dl>
+      </div>
+
+      <!-- ===================== Metricool ===================== -->
+      <div class="privacy-block" id="metricool">
+        <h2>Metricool（アクセス解析）</h2>
+        <p class="privacy-scope">対象ページ：当サイトのすべてのページ</p>
+        <p>当サイトの閲覧状況を、SNSの運用状況とあわせて把握するために利用します。</p>
+        <dl>
+          <dt>送信される情報</dt>
+          <dd>IPアドレス、閲覧したページのURL、参照元、ブラウザの表示サイズ。Metricoolの説明によると、Cookieやブラウザの保存領域は使用せず、訪問者を継続的に識別するIDも付与しません。</dd>
+          <dt>送信先</dt>
+          <dd>METRICOOL SOFTWARE, SL（スペイン）</dd>
+          <dt>Metricoolでの取り扱い</dt>
+          <dd>Metricoolは、当サイトの委託を受けてアクセス状況を集計します。IPアドレスは最長36時間処理された後、削除または匿名化されます。詳しくは <a href="https://metricool.com/privacy-policy/" target="_blank" rel="noopener">Metricoolのプライバシーポリシー</a>（英語）をご覧ください。</dd>
+          <dt>送信を停止する方法</dt>
+          <dd>Metricoolは、訪問者ごとに計測を停止する機能を提供していません。ブラウザでJavaScriptを無効にするか、tracker.metricool.com への通信をブロックすると、送信されません。</dd>
+        </dl>
+      </div>
+
+      <!-- ===================== 運営者 ===================== -->
+      <div class="privacy-block" id="operator">
+        <h2>運営者・お問い合わせ</h2>
+        <dl>
+          <dt>運営者</dt>
+          <dd>Sirius</dd>
+          <dt>お問い合わせ</dt>
+          <dd>Instagramのダイレクトメッセージ（<a href="https://www.instagram.com/sirius_mcl" target="_blank" rel="noopener">@sirius_mcl</a>）</dd>
+          <dt>最終更新日</dt>
+          <dd>2026年11月30日</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <p class="footer-logo">Sirius</p>
+    <div class="footer-sns">
+      <a href="https://www.instagram.com/sirius_mcl" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@mci591" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/channel/UCcTDaZE5mEKhoSLrzESetUw" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <p class="footer-links"><a href="privacy.html">プライバシー・外部送信について</a></p>
+    <p class="footer-copy">&copy; <span id="year"></span> Sirius. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/meta-click.js"></script>
+</body>
+</html>

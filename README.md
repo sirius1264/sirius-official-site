@@ -14,6 +14,24 @@
   一度取得すると `data/tracks.json` の各曲の `serviceLinks` に保存されます(再取得はしません)。
   配信開始前でリンクがまだ無い曲は、次回以降の自動同期で自動的に取得されます。
 
+## Meta広告の計測(配信先ボタンのクリック)
+
+対象の曲ページで配信先ボタンが押されたとき、条件を満たす場合だけ Meta Pixel(Sirius Pixel)へ
+`StreamingServiceClick`(値は `song_id` と `service` のみ)を1件送る仕組みです。**現在は送信OFF**です。
+
+- 送信のON/OFF: `js/meta-click.js` の `CONFIG.enabled`(`false` の間は Meta のスクリプトを読み込まず、何も送りません)
+- 対象の曲: `scripts/sync_tunecore.py` の `META_CLICK_TRACKS`(曲のハッシュ → TuneCoreのリリースID)。
+  ここに載っている曲のページだけに、計測用の目印・告知文・スクリプトが出力されます。
+  曲ページは自動同期のたびに作り直されるので、対象の追加・削除は必ずこの一覧で行い、
+  `python scripts/sync_tunecore.py --regenerate` で作り直してください
+- 送信される条件(すべて必要): 送信ON / 公開サイト上 / 対象の曲ページ / URLに広告用パラメータ
+  `utm_source=meta` と `utm_medium=paid_social` がある / ブラウザのタイムゾーンが日本 /
+  `privacy.html` の停止ボタンで停止していない
+- `privacy.html`: 外部送信の説明ページ(Meta・Google アナリティクス・Metricool)と、Metaへの送信の停止ボタン。
+  送信する内容やタグを変えたときは、このページの記載と最終更新日も合わせて直してください
+- 有効化の手順: 広告のURLパラメータが上記のままか確認 → `CONFIG.enabled` を `true` にして公開 →
+  Meta「テストイベント」で受信を確認 → 実際に送られた項目が `privacy.html` の記載と合っているか照合
+
 ## 新曲の自動反映について
 
 `scripts/sync_tunecore.py` が TuneCore のアーティストページ ( https://www.tunecore.co.jp/artists?id=666152 ) を
