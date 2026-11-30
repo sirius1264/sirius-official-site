@@ -43,14 +43,12 @@ TEASER_COUNT = 4
 
 JST = timezone(timedelta(hours=9))
 
-# Meta広告の計測(js/meta-click.js)の対象にする曲。
-# {linkco.re のハッシュ: TuneCoreのリリースID(配信先ボタンのURL /to/{service}/{ID} の末尾)}
-# ここに載っている曲のページだけに、計測用の目印・告知文・スクリプトを出力する。
+# Meta広告の計測(js/meta-click.js)は、配信先ボタンがある全曲のページを対象にする。
+# 各ページに計測用の目印・告知文・スクリプトを出力する(meta_click_release を参照)。
+# 実際に送信されるのは、Meta広告のリンクから開かれた場合だけ(判定は js/meta-click.js)。
 # 送信そのもののON/OFFは js/meta-click.js の CONFIG.enabled で切り替える。
-META_CLICK_TRACKS = {
-    "f4updgCf": "1757365",  # No Name Night
-    "pzGZHFmn": "1997906",  # Your Mind
-}
+# 特定の曲を計測から外したい場合は、その曲の linkco.re のハッシュをここに入れる。
+META_CLICK_EXCLUDED: set[str] = set()
 
 META_NOTICE_HTML = (
     '    <p class="track-page-notice" id="metaNotice" hidden>'
@@ -631,22 +629,25 @@ def render_service_buttons(track: dict) -> str:
 
 
 def meta_click_release(track: dict) -> str | None:
-    """この曲がMeta広告の計測対象なら、そのリリースIDを返す。対象外なら None。
-    登録したリリースIDが実際の配信先ボタンのURLと食い違う場合は、誤った計測を避けるため
-    警告を出して対象から外す(ページ自体は通常どおり生成する)。"""
+    """この曲のページをMeta広告の計測対象にする場合、TuneCoreのリリースID
+    (配信先ボタンのURL /to/{service}/{ID} の末尾)を返す。対象にしない場合は None。
+    配信先ボタンがまだ無い曲(配信開始前)は対象外で、リンクが取得された後の再生成で対象になる。
+    ボタンごとにIDが食い違う場合は、誤った計測を避けるため警告を出して対象から外す
+    (ページ自体は通常どおり生成する)。"""
     h = track_hash(track)
-    release_id = META_CLICK_TRACKS.get(h)
-    if not release_id:
+    if h in META_CLICK_EXCLUDED:
         return None
-    links = (track.get("serviceLinks") or {}).values()
-    if not links or any(url.rsplit("/", 1)[-1] != release_id for url in links):
+    ids = {url.rsplit("/", 1)[-1] for url in (track.get("serviceLinks") or {}).values()}
+    if not ids:
+        return None
+    if len(ids) != 1 or not next(iter(ids)).isdigit():
         print(
-            f"[warn] META_CLICK_TRACKS release id {release_id} for {h} does not match "
-            "its service links; Meta click tracking is left off for this page",
+            f"[warn] service links of {h} do not share one release id ({sorted(ids)}); "
+            "Meta click tracking is left off for this page",
             file=sys.stderr,
         )
         return None
-    return release_id
+    return ids.pop()
 
 
 def render_track_page(track: dict) -> str:

@@ -20,11 +20,10 @@
 `StreamingServiceClick`(値は `song_id` と `service` のみ)を1件送る仕組みです。2026-11-30 から送信ONです。
 
 - 送信のON/OFF: `js/meta-click.js` の `CONFIG.enabled`(`false` の間は Meta のスクリプトを読み込まず、何も送りません)
-- 対象の曲: `scripts/sync_tunecore.py` の `META_CLICK_TRACKS`(曲のハッシュ → TuneCoreのリリースID)。
-  ここに載っている曲のページだけに、計測用の目印・告知文・スクリプトが出力されます。
-  曲ページは自動同期のたびに作り直されるので、対象の追加・削除は必ずこの一覧で行い、
-  `python scripts/sync_tunecore.py --regenerate` で作り直してください
-- 送信される条件(すべて必要): 送信ON / 公開サイト上 / 対象の曲ページ / URLに広告用パラメータ
+- 対象の曲: 配信先ボタンがある全曲のページ(新曲も自動で対象になります)。計測用の目印・告知文・スクリプトは
+  `scripts/sync_tunecore.py` が曲ページの生成時に出力します。特定の曲を外したい場合は、同スクリプトの
+  `META_CLICK_EXCLUDED` にその曲のハッシュを入れて `python scripts/sync_tunecore.py --regenerate` で作り直してください
+- 送信される条件(すべて必要): 送信ON / 公開サイト上 / 曲ページ / URLに広告用パラメータ
   `utm_source=meta` と `utm_medium=paid_social` がある / ブラウザのタイムゾーンが日本 /
   `privacy.html` の停止ボタンで停止していない
 - `privacy.html`: 外部送信の説明ページ(Meta・Google アナリティクス・Metricool)と、Metaへの送信の停止ボタン。
