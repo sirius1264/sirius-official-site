@@ -15,7 +15,7 @@
   var CONFIG = {
     // 送信機能の主電源。false の間は何も読み込まず、何も送らない。
     // true にするのは、privacy.html の未記入欄を埋め、運営者が有効化を承認した後だけ。
-    enabled: false,
+    enabled: true,
 
     pixelId: "899757066015431",
     eventName: "StreamingServiceClick",
