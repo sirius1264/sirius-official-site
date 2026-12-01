@@ -40,7 +40,7 @@
 
     // コンバージョンAPI(サーバー経由の送信)の中継先URL。空文字の間は中継先へ何も送らない。
     // Metaのアクセストークンは中継先(Cloudflare Workers)側にだけ保存し、ここには書かない。
-    capiEndpoint: "",
+    capiEndpoint: "https://sirius-meta-capi.tapno.workers.dev/",
 
     // Google アナリティクスへ送る専用イベント名(Metaの条件とは無関係に、全訪問者が対象)。
     gaEventName: "streaming_service_click"
