@@ -28,6 +28,12 @@
   `privacy.html` の停止ボタンで停止していない
 - `privacy.html`: 外部送信の説明ページ(Meta・Google アナリティクス・Metricool)と、Metaへの送信の停止ボタン。
   送信する内容やタグを変えたときは、このページの記載と最終更新日も合わせて直してください
+- Google アナリティクスの専用イベント: 配信先ボタンが押されると、Meta の条件とは無関係に全訪問者について
+  `streaming_service_click`(値は `song_id` と `service`)を送ります。広告別・曲別・配信先別の集計に使います
+- コンバージョンAPI(サーバー経由の送信): `js/meta-click.js` の `CONFIG.capiEndpoint` に中継先のURLを入れている間だけ、
+  Pixel と同じイベントID(`event_id`)を中継先へ送ります。中継先は Cloudflare Workers で、プログラムと Meta の
+  アクセストークンはこのリポジトリには置いていません(公開リポジトリのため)。`capiEndpoint` を空文字にすると
+  サーバー経由の送信だけ止まります。Pixel 本体が読み込めなかったブラウザ(広告ブロックなど)からは送りません
 - 有効化の手順: 広告のURLパラメータが上記のままか確認 → `CONFIG.enabled` を `true` にして公開 →
   Meta「テストイベント」で受信を確認 → 実際に送られた項目が `privacy.html` の記載と合っているか照合
 

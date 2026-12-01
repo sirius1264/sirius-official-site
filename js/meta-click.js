@@ -1,12 +1,15 @@
 // ==========================================================================
 // Sirius Official Site — meta-click.js
 //
-// 対象の曲ページで配信先ボタンが押されたとき、条件をすべて満たす場合だけ
-// Meta Pixel(Sirius Pixel)へ StreamingServiceClick を1件送る。
+// 対象の曲ページで配信先ボタンが押されたとき、
+//   1. Google アナリティクスへ streaming_service_click を送る(全訪問者)。
+//   2. 条件をすべて満たす場合だけ、Meta Pixel(Sirius Pixel)へ StreamingServiceClick を1件送る。
+//   3. 2 を送り、かつ中継先(capiEndpoint)が設定されているときは、同じイベントIDを
+//      コンバージョンAPIの中継先にも送る(Meta側で1件にまとめられる)。
 // privacy.html の「Metaへの送信を停止する」ボタンもこのファイルが担当する。
 //
-// 条件を1つでも満たさないときは、Metaのスクリプト読み込み・Cookieへのアクセス・
-// イベント送信をいずれも行わない。リンクの動作には一切手を加えない。
+// Metaへの送信条件を1つでも満たさないときは、Metaのスクリプト読み込み・Cookieへのアクセス・
+// Pixelと中継先への送信をいずれも行わない。リンクの動作には一切手を加えない。
 // ==========================================================================
 
 (function () {
@@ -33,7 +36,14 @@
     services: ["apple_music", "spotify", "youtube_music_key", "line", "amazon_music_unlimited"],
 
     // 停止設定を保存する localStorage のキー("1" = 停止中)。
-    optOutKey: "sirius_meta_optout"
+    optOutKey: "sirius_meta_optout",
+
+    // コンバージョンAPI(サーバー経由の送信)の中継先URL。空文字の間は中継先へ何も送らない。
+    // Metaのアクセストークンは中継先(Cloudflare Workers)側にだけ保存し、ここには書かない。
+    capiEndpoint: "",
+
+    // Google アナリティクスへ送る専用イベント名(Metaの条件とは無関係に、全訪問者が対象)。
+    gaEventName: "streaming_service_click"
   };
 
   // --- 停止設定(同じブラウザの全タブで共有) -----------------------------------
@@ -142,6 +152,79 @@
     fbq("init", CONFIG.pixelId);
   }
 
+  // Metaのスクリプト本体が実際に読み込めたか。広告ブロックなどで読み込めなかった場合は false。
+  function pixelLoaded() {
+    return !!(window.fbq && window.fbq.callMethod);
+  }
+
+  // --- イベントID・Cookie --------------------------------------------------------
+
+  // 1回のクリックに1つ。Pixelと中継先に同じ値を渡し、Meta側で重複を1件にまとめさせる。
+  function newEventId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    } catch (e) {}
+    var part = function () {
+      return Math.random().toString(36).slice(2, 12);
+    };
+    return Date.now().toString(36) + "-" + part() + part();
+  }
+
+  function readCookie(name) {
+    try {
+      var found = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return found ? decodeURIComponent(found[1]) : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  // --- Google アナリティクス ------------------------------------------------------
+
+  function sendGa(target, service) {
+    try {
+      if (typeof window.gtag !== "function") return;
+      window.gtag("event", CONFIG.gaEventName, { song_id: target.song, service: service });
+    } catch (e) {}
+  }
+
+  // --- コンバージョンAPI(中継先への送信) ----------------------------------------
+
+  // 呼び出し側で maySend() を確認済みのときだけ呼ぶ。
+  // Pixel本体が読み込めていないブラウザ(広告ブロックなど)からは送らない。
+  // 送信の成否は待たず、リンクの移動を妨げない。
+  function sendCapi(target, service, eventId) {
+    if (!CONFIG.capiEndpoint) return;
+    if (!pixelLoaded()) return;
+    var body;
+    try {
+      body = JSON.stringify({
+        event_name: CONFIG.eventName,
+        event_id: eventId,
+        event_time: Math.floor(Date.now() / 1000),
+        event_source_url: window.location.href.split("#")[0],
+        song_id: target.song,
+        service: service,
+        fbp: readCookie("_fbp"),
+        fbc: readCookie("_fbc")
+      });
+    } catch (e) {
+      return;
+    }
+    try {
+      if (window.navigator && typeof window.navigator.sendBeacon === "function") {
+        if (window.navigator.sendBeacon(CONFIG.capiEndpoint, body)) return;
+      }
+    } catch (e) {}
+    try {
+      if (typeof window.fetch === "function") {
+        window
+          .fetch(CONFIG.capiEndpoint, { method: "POST", body: body, keepalive: true, mode: "no-cors", credentials: "omit" })
+          .catch(function () {});
+      }
+    } catch (e) {}
+  }
+
   function initTrackPage() {
     var target = findTarget();
     if (!target) return;
@@ -157,13 +240,19 @@
       if (!link) return;
       var service = serviceOf(link, target);
       if (!service) return;
+      sendGa(target, service);
       // 別タブで停止された場合に備えて、押された時点でもう一度判定する。
       if (!maySend(target)) return;
       loadPixel();
-      window.fbq("trackSingleCustom", CONFIG.pixelId, CONFIG.eventName, {
-        song_id: target.song,
-        service: service
-      });
+      var eventId = newEventId();
+      window.fbq(
+        "trackSingleCustom",
+        CONFIG.pixelId,
+        CONFIG.eventName,
+        { song_id: target.song, service: service },
+        { eventID: eventId }
+      );
+      sendCapi(target, service, eventId);
     });
   }
 
@@ -174,6 +263,12 @@
     for (var i = 0; i < states.length; i++) {
       var wanted = states[i].getAttribute("data-meta-when") === "on";
       states[i].hidden = wanted !== (CONFIG.enabled === true);
+    }
+
+    // サーバー経由の送信(コンバージョンAPI)の説明は、中継先が設定されているときだけ表示する。
+    var capiNotes = document.querySelectorAll("[data-meta-capi]");
+    for (var j = 0; j < capiNotes.length; j++) {
+      capiNotes[j].hidden = !(CONFIG.enabled === true && !!CONFIG.capiEndpoint);
     }
 
     var button = document.getElementById("metaOptToggle");
