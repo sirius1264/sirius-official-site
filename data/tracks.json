@@ -1,9 +1,25 @@
 [
   {
+    "title": "Slip Away Tonight",
+    "releaseDate": "2026-12-09",
+    "linkUrl": "https://linkco.re/zCSZSU0Y?lang=ja",
+    "jacket": "images/jackets/zCSZSU0Y.png",
+    "serviceLinks": {
+      "youtubeMusic": "https://www.tunecore.co.jp/to/youtube_music_key/2067348"
+    }
+  },
+  {
     "title": "With You",
     "releaseDate": "2026-12-02",
     "linkUrl": "https://linkco.re/4U3QnTGX?lang=ja",
-    "jacket": "images/jackets/4U3QnTGX.png"
+    "jacket": "images/jackets/4U3QnTGX.png",
+    "serviceLinks": {
+      "appleMusic": "https://www.tunecore.co.jp/to/apple_music/2061275",
+      "spotify": "https://www.tunecore.co.jp/to/spotify/2061275",
+      "youtubeMusic": "https://www.tunecore.co.jp/to/youtube_music_key/2061275",
+      "lineMusic": "https://www.tunecore.co.jp/to/line/2061275",
+      "amazonMusic": "https://www.tunecore.co.jp/to/amazon_music_unlimited/2061275"
+    }
   },
   {
     "title": "Only Me (feat. Honey Loop)",
